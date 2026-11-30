@@ -84,6 +84,28 @@ class ExampleGenerator
     )
   end
 
+  def self.cost_center_example
+    StarkBank::CostCenter.new(
+      name: "#sdk-test-#{SecureRandom.hex(6)}",
+      self_approval: false,
+      users: [
+        StarkBank::CostCenter::User.new(id: StarkBank.user.id, type: 'project', permissions: %w[view request])
+      ],
+      rules: [
+        StarkBank::CostCenter::Rule.new(
+          name: 'Default',
+          amount_trigger: 1,
+          approvals_required: 1,
+          eligibles: [StarkBank::CostCenter::Eligible.new(id: StarkBank.user.id, type: 'project')]
+        )
+      ],
+      policy: StarkBank::CostCenter::Policy.new(
+        payment_types: %w[transfer brcode-payment],
+        allowed_tax_ids: ['20018183000180']
+      )
+    )
+  end
+
   def self.webhook_example
     StarkBank::Webhook.new(
       url: "https://webhook.site/#{SecureRandom.uuid}",

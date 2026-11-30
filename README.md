@@ -45,6 +45,7 @@ is as easy as sending a text message to your client!
     - [TaxPayments](#create-tax-payments): Pay taxes
     - [DarfPayments](#create-darf-payment): Pay DARFs
     - [PaymentPreviews](#preview-payment-information-before-executing-the-payment): Preview all sorts of payments
+    - [CostCenters](#create-a-costcenter): Manage the cost centers that approve your payment requests
     - [PaymentRequest](#create-payment-requests-to-be-approved-by-authorized-people-in-a-cost-center): Request a payment approval to a cost center
     - [MerchantSession](#create-a-merchantsession): Create checkout sessions to charge cards
     - [MerchantCard](#query-merchantcards): View cards saved from previously approved purchases
@@ -1992,6 +1993,109 @@ end
 ```
 
 **Note**: Instead of using PaymentPreview objects, you can also pass each request element in dictionary format
+
+## Create a CostCenter
+
+CostCenters group your payment requests. Each one defines who can view and create requests in it,
+the approval rules every request must satisfy before it is paid and an optional policy restricting
+which payment types and receivers are allowed.
+Approving, denying and scheduling payment requests is done exclusively in our website.
+
+```ruby
+require('starkbank')
+
+center = StarkBank::CostCenter.create(
+  name: '#marketing',
+  self_approval: false,
+  users: [
+    StarkBank::CostCenter::User.new(
+      id: '5656565656565656',
+      type: 'member',
+      permissions: ['view', 'request', 'schedule']
+    ),
+    StarkBank::CostCenter::User.new(
+      id: '4545454545454545',
+      type: 'member',
+      permissions: ['view']
+    )
+  ],
+  rules: [
+    StarkBank::CostCenter::Rule.new(
+      name: 'Default',
+      amount_trigger: 1,
+      approvals_required: 1,
+      eligibles: [
+        StarkBank::CostCenter::Eligible.new(id: '4545454545454545', type: 'member')
+      ]
+    )
+  ],
+  policy: StarkBank::CostCenter::Policy.new(
+    payment_types: ['transfer', 'brcode-payment'],
+    allowed_tax_ids: ['20.018.183/0001-80']
+  )
+)
+
+puts center
+```
+
+**Note**: At least one rule must have an amount_trigger of 1 cent, so that every request activates at least one rule.
+
+**Note**: Instead of using CostCenter::User, CostCenter::Rule, CostCenter::Eligible and CostCenter::Policy objects, you can also pass each element in hash format
+
+## Query CostCenters
+
+You can search for cost centers by name, ids or both.
+Search matches may be spread across pages, so avoid the limit parameter when searching:
+
+```ruby
+require('starkbank')
+
+centers = StarkBank::CostCenter.query(search: '#marketing')
+
+centers.each do |center|
+  puts center
+end
+```
+
+## Get a CostCenter
+
+You can get a single cost center by its id:
+
+```ruby
+require('starkbank')
+
+center = StarkBank::CostCenter.get('5155165527080960', expand: ['emailBoxes'])
+
+puts center
+```
+
+## Update a CostCenter
+
+You can update a cost center by its id. The parameters you do not send are kept unchanged,
+but users and rules replace the whole list and a partial policy clears the restrictions it leaves out:
+
+```ruby
+require('starkbank')
+
+center = StarkBank::CostCenter.update(
+  '5155165527080960',
+  policy: StarkBank::CostCenter::Policy.new(payment_types: ['transfer', 'boleto-payment'])
+)
+
+puts center
+```
+
+## Delete a CostCenter
+
+You can delete a cost center by its id. Its pending payment requests are not canceled, so resolve them first:
+
+```ruby
+require('starkbank')
+
+center = StarkBank::CostCenter.delete('5155165527080960')
+
+puts center
+```
 
 ## Create payment requests to be approved by authorized people in a cost center 
 
