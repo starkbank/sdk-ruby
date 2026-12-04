@@ -45,6 +45,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - CorporateCard.create now sends the expand parameter as a query string and parses the response correctly
 - README examples for MerchantSession (allowed installment amounts) and CorporateHolder (removed tax_id)
 - InvoicePullSubscription docstrings: the accepted Log types
+- InvoicePullRequest docstring: attempt_type is left out of the request when omitted and the API applies 'default'
 
 ## [2.15.0] - 2025-10-07
 ### Changed
