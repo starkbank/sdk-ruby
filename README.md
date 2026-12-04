@@ -3057,7 +3057,7 @@ require('starkbank')
 
 request = listen()  # this is the method you made to get the events posted to your webhook
 
-event = StarkBank::Event.parse(content: request.body.read, signature: request.headers['Digital-Signature'])
+event = StarkBank::Event.parse(content: request.body.read, signature: request.headers.transform_keys(&:downcase)['digital-signature'])
 
 if event.subscription == 'transfer'
   puts event.log.transfer
