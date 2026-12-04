@@ -9,14 +9,18 @@ describe(StarkBank::FixedInvestment, '#fixed_investment#') do
 
   it 'create' do
     investments = StarkBank::FixedInvestment.create([ExampleGenerator.fixed_investment_example(amount: 100_000)])
-    expect(investments.length).must_equal(1)
-    investments.each do |investment|
-      expect(investment.id).wont_be_nil
-      expect(investment).must_be_kind_of(StarkBank::FixedInvestment)
-      expect(investment.nominal_amount).must_equal(100_000)
-      expect(%w[processing active]).must_include(investment.status)
-      expect(investment.due).wont_be_nil
-      expect(investment.created).wont_be_nil
+    begin
+      expect(investments.length).must_equal(1)
+      investments.each do |investment|
+        expect(investment.id).wont_be_nil
+        expect(investment).must_be_kind_of(StarkBank::FixedInvestment)
+        expect(investment.nominal_amount).must_equal(100_000)
+        expect(%w[processing active]).must_include(investment.status)
+        expect(investment.due).wont_be_nil
+        expect(investment.created).wont_be_nil
+      end
+    ensure
+      investments.each { |investment| helper.withdraw_all(investment.id) }
     end
   end
 
@@ -84,12 +88,16 @@ describe(StarkBank::FixedInvestment, '#fixed_investment#') do
 
   it 'patch partial' do
     investment = helper.create_active_investment(200_000)
-    patched = StarkBank::FixedInvestment.patch([{ id: investment.id, amount: 100_000 }])
-    expect(patched.length).must_equal(1)
-    expect(patched[0]).must_be_kind_of(StarkBank::FixedInvestment)
-    expect(patched[0].id).must_equal(investment.id)
-    expect(patched[0].amount).must_equal(100_000)
-    expect(patched[0].status).must_equal('active')
+    begin
+      patched = StarkBank::FixedInvestment.patch([{ id: investment.id, amount: 100_000 }])
+      expect(patched.length).must_equal(1)
+      expect(patched[0]).must_be_kind_of(StarkBank::FixedInvestment)
+      expect(patched[0].id).must_equal(investment.id)
+      expect(patched[0].amount).must_equal(100_000)
+      expect(patched[0].status).must_equal('active')
+    ensure
+      helper.withdraw_all(investment.id)
+    end
   end
 
   it 'patch full' do
@@ -110,18 +118,26 @@ describe(StarkBank::FixedInvestment, '#fixed_investment#') do
 
   it 'patch remaining below minimum' do
     investment = helper.create_active_investment(100_000)
-    expect {
-      StarkBank::FixedInvestment.patch([{ id: investment.id, amount: 50_000 }])
-    }.must_raise(StarkCore::Error::InputErrors)
-    expect(StarkBank::FixedInvestment.get(investment.id).amount).must_equal(investment.amount)
+    begin
+      expect {
+        StarkBank::FixedInvestment.patch([{ id: investment.id, amount: 50_000 }])
+      }.must_raise(StarkCore::Error::InputErrors)
+      expect(StarkBank::FixedInvestment.get(investment.id).amount).must_equal(investment.amount)
+    ensure
+      helper.withdraw_all(investment.id)
+    end
   end
 
   it 'patch withdrawn below minimum' do
     investment = helper.create_active_investment(200_000)
-    expect {
-      StarkBank::FixedInvestment.patch([{ id: investment.id, amount: investment.amount - 50_000 }])
-    }.must_raise(StarkCore::Error::InputErrors)
-    expect(StarkBank::FixedInvestment.get(investment.id).amount).must_equal(investment.amount)
+    begin
+      expect {
+        StarkBank::FixedInvestment.patch([{ id: investment.id, amount: investment.amount - 50_000 }])
+      }.must_raise(StarkCore::Error::InputErrors)
+      expect(StarkBank::FixedInvestment.get(investment.id).amount).must_equal(investment.amount)
+    ensure
+      helper.withdraw_all(investment.id)
+    end
   end
 
   it 'patch invalid id' do

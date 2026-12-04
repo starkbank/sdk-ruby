@@ -14,6 +14,12 @@ module FixedInvestmentFixture
     wait_for_status(investment.id, 'active')
   end
 
+  def self.withdraw_all(id)
+    # a processing investment cannot be withdrawn, so the withdrawal waits for it to become active first
+    wait_for_status(id, 'active')
+    StarkBank::FixedInvestment.patch([{ id: id, amount: 0 }])
+  end
+
   def self.wait_for_status(id, status)
     # investments change status asynchronously, ~25s in sandbox for both 'active' and 'voided'; the limit counts
     # polls instead of wall-clock time so that one stalled connection does not use up the whole wait
