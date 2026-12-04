@@ -169,7 +169,7 @@ module StarkBank
     #
     # ## Parameters (required):
     # - content [string]: response content from request received at user endpoint (not parsed)
-    # - signature [string]: base-64 digital signature received at response header 'Digital-Signature'
+    # - signature [string]: base-64 digital signature received at response header 'digital-signature'
     #
     # ## Parameters (optional):
     # - user [Organization/Project object]: Organization or Project object. Not necessary if StarkBank.user was set before function call
