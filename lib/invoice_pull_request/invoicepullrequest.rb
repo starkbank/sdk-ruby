@@ -15,7 +15,7 @@ module StarkBank
   # - due [DateTime or string]: payment scheduled date in UTC ISO format. ex: '2023-10-28T17:59:26.249976+00:00'
   #
   # ## Parameters (optional):
-  # - attempt_type [string, default 'default']: attempt type for the payment. Options: 'default', 'retry'. ex: 'retry'
+  # - attempt_type [string, default nil]: attempt type for the payment. When omitted, the API applies 'default'. Options: 'default', 'retry'. ex: 'retry'
   # - tags [list of strings, default []]: list of strings for tagging. ex: ['travel', 'food']
   # - external_id [string, default nil]: a string that must be unique among all your InvoicePullRequests. Duplicated external_ids will cause failures. ex: 'my-external-id'
   # - display_description [string, default nil]: description to be shown to the payer. ex: 'Payment for services'
