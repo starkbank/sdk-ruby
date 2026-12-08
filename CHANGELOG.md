@@ -14,6 +14,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [Unreleased]
 ### Added
+- CostCenter resource with create, get, query, page, update and delete methods, and CostCenter::User, CostCenter::Rule, CostCenter::Eligible and CostCenter::Policy sub-resources
 - VerifiedAccount resource with create, get, cancel, query and page methods, plus VerifiedAccount::Log
 - VerifiedTransfer resource with create method, reusing Transfer::Rule
 - MerchantSession resource
