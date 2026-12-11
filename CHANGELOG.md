@@ -14,6 +14,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [Unreleased]
 ### Added
+- PublicKey resource with query and page methods
 - VerifiedAccount resource with create, get, cancel, query and page methods, plus VerifiedAccount::Log
 - VerifiedTransfer resource with create method, reusing Transfer::Rule
 - MerchantSession resource
