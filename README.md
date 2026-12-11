@@ -3053,12 +3053,19 @@ It's easy to process events that arrived in your webhook. Remember to pass the
 signature header so the SDK can make sure it's really StarkBank that sent you
 the event.
 
+In the HTTP/2 protocol, header names always arrive in lowercase
+(RFC 9113 §8.2.1). Therefore, the signature header appears as
+`digital-signature` instead of `Digital-Signature`. When looking it up, do not
+distinguish between uppercase and lowercase letters, as in the example below;
+otherwise, your endpoint may reject valid events for considering the signature
+missing.
+
 ```ruby
 require('starkbank')
 
 request = listen()  # this is the method you made to get the events posted to your webhook
 
-event = StarkBank::Event.parse(content: request.body.read, signature: request.headers['Digital-Signature'])
+event = StarkBank::Event.parse(content: request.body.read, signature: request.headers['digital-signature'])  # Rails headers lookup ignores case
 
 if event.subscription == 'transfer'
   puts event.log.transfer
