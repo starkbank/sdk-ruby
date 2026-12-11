@@ -35,6 +35,10 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - Split::Log sub-resource
 - InvoicePullRequest resource
 - InvoicePullSubscription resource
+- FixedInvestment resource with create, get, query, page, patch and position methods, FixedInvestment::Log sub-resource and FixedInvestment::Position
+
+### Changed
+- starkcore to v0.5.0
 
 ### Deprecated
 - MerchantSession.purchase function, since card data must be sent directly from the front-end to the Stark Bank API

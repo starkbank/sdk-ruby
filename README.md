@@ -37,6 +37,7 @@ is as easy as sending a text message to your client!
     - [InvoicePullSubscriptions](#create-invoicepullsubscriptions): Manage recurring automatic Pix pull payment agreements
     - [DynamicBrcode](#create-dynamicbrcodes): Simplified reconciled receivables (dynamic Pix QR Codes)
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, DynamicBrcodes, manual Pix, etc)
+    - [FixedInvestments](#create-fixedinvestments): Apply your balance in a CDI-indexed digital fixed income product
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
@@ -1181,6 +1182,124 @@ You can get a single log by its id.
 require('starkbank')
 
 log = StarkBank::Invoice::Log.get('5155165527080960')
+
+puts log
+```
+
+## Create FixedInvestments
+
+You can apply your account balance in a CDI-indexed digital fixed income product by creating FixedInvestments.
+Investments can only be created on business days, from 10 AM to 4 PM, Brasília time (GMT-3), and the minimum amount is R$ 1,000.00.
+
+```ruby
+require('starkbank')
+
+investments = StarkBank::FixedInvestment.create(
+  [
+    StarkBank::FixedInvestment.new(
+      amount: 100000,  # R$ 1.000,00
+      type: 'deposit',
+      tags: ['reserve']
+    )
+  ]
+)
+
+investments.each do |investment|
+  puts investment
+end
+```
+
+## Query FixedInvestments
+
+You can query multiple FixedInvestments according to filters.
+
+```ruby
+require('starkbank')
+
+investments = StarkBank::FixedInvestment.query(
+  after: '2026-11-01',
+  before: '2026-11-30',
+  status: ['active', 'voided'],
+  limit: 10
+)
+
+investments.each do |investment|
+  puts investment
+end
+```
+
+## Get a FixedInvestment
+
+After its creation, information on a FixedInvestment may be retrieved by its id.
+
+```ruby
+require('starkbank')
+
+investment = StarkBank::FixedInvestment.get('5747122364219392')
+
+puts investment
+```
+
+## Withdraw from FixedInvestments
+
+You can withdraw from one or more FixedInvestments by setting the amount that remains in each of them. The difference is withdrawn.
+Send 0 to withdraw everything. A partial withdrawal must withdraw at least R$ 1,000.00 and leave at least R$ 1,000.00 in the investment.
+
+```ruby
+require('starkbank')
+
+investments = StarkBank::FixedInvestment.patch(
+  [
+    { id: '5747122364219392', amount: 500000 },
+    { id: '4876029183098880', amount: 0 }
+  ]
+)
+
+investments.each do |investment|
+  puts investment
+end
+```
+
+## Get the FixedInvestment position
+
+You can get the consolidated position of your FixedInvestments between two dates. Both dates are required.
+
+```ruby
+require('starkbank')
+
+position = StarkBank::FixedInvestment.position(
+  after: '2026-11-26',
+  before: '2027-11-26'
+)
+
+puts position
+```
+
+## Query FixedInvestment logs
+
+Logs are pretty important to understand the life cycle of a FixedInvestment.
+
+```ruby
+require('starkbank')
+
+logs = StarkBank::FixedInvestment::Log.query(
+  investment_ids: ['5747122364219392'],
+  limit: 10
+)
+
+logs.each do |log|
+  puts log
+end
+```
+
+## Get a FixedInvestment log
+
+You can get a single log by its id.
+
+```ruby
+require('starkbank')
+
+log = StarkBank::FixedInvestment::Log.get('5188438454173696')
 
 puts log
 ```
