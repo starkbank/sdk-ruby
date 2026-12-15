@@ -7,9 +7,9 @@ require_relative('../utils/rest')
 module StarkBank
   # # BoletoCustomer object
   #
-  # The BoletoCustomer is the payer of the boletos created in your workspace. There is one customer per tax ID,
-  # and each new boleto for that tax ID updates the customer's name and address.
-  # BoletoCustomer objects are read only: they are created by the Stark Bank API when a boleto is created.
+  # The payer of your boletos. A BoletoCustomer is created with the first boleto issued to a tax ID and updated
+  # with the name and address of the next boletos issued to it.
+  # Use its id to create a BoletoLink.
   #
   # ## Attributes (return-only):
   # - id [string]: unique id returned when the customer is created. ex: '5656565656565656'
@@ -19,9 +19,10 @@ module StarkBank
   # - phone [string]: customer phone, if known. ex: '(11) 98300-0000'
   # - tags [list of strings]: list of strings for tagging
   # - address [hash]: customer address with the keys 'streetLine1', 'streetLine2', 'district', 'city', 'zipCode' and 'stateCode'
+  # - charge_count [hash]: number of boletos of this customer. Keys: 'pending' and 'overdue'. ex: {'pending' => 2, 'overdue' => 1}
   class BoletoCustomer < StarkCore::Utils::Resource
-    attr_reader :name, :tax_id, :email, :phone, :tags, :address, :id
-    def initialize(id: nil, name: nil, tax_id: nil, email: nil, phone: nil, tags: nil, address: nil)
+    attr_reader :name, :tax_id, :email, :phone, :tags, :address, :charge_count, :id
+    def initialize(id: nil, name: nil, tax_id: nil, email: nil, phone: nil, tags: nil, address: nil, charge_count: nil)
       super(id)
       @name = name
       @tax_id = tax_id
@@ -29,6 +30,7 @@ module StarkBank
       @phone = phone
       @tags = tags
       @address = address
+      @charge_count = charge_count
     end
 
     # # Retrieve a specific BoletoCustomer
@@ -121,7 +123,8 @@ module StarkBank
             email: json['email'],
             phone: json['phone'],
             tags: json['tags'],
-            address: json['address']
+            address: json['address'],
+            charge_count: json['charge_count']
           )
         }
       }

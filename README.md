@@ -1383,7 +1383,7 @@ puts log
 
 ## Query boleto customers
 
-The payer of your boletos is a BoletoCustomer, one per tax ID in your workspace. Each new boleto for that tax ID updates the customer's name and address. Customers are read only.
+The payer of your boletos is a BoletoCustomer. A BoletoCustomer is created with the first boleto issued to a tax ID and updated with the name and address of the next boletos issued to it.
 
 ```ruby
 require('starkbank')

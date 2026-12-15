@@ -13,8 +13,8 @@ module StarkBank
   # BoletoLink objects are created with the 'create' function.
   #
   # ## Attributes (return-only):
-  # - id [string]: unique id of the link. ex: '5b2a8e1c0d3f4a6b9c7e1d2f3a4b5c6d'
-  # - url [string]: payer page url. ex: 'https://boleto.starkbank.com/boletolink/5b2a8e1c0d3f4a6b9c7e1d2f3a4b5c6d'
+  # - id [string]: unique id of the link. ex: '0a1b2c3d4e5f60718293a4b5c6d7e8f9'
+  # - url [string]: payer page url. ex: 'https://my-workspace.sandbox.starkbank.com/boletolink/0a1b2c3d4e5f60718293a4b5c6d7e8f9'
   class BoletoLink < StarkCore::Utils::Resource
     attr_reader :url, :id
     def initialize(id: nil, url: nil)
