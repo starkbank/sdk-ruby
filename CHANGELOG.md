@@ -47,6 +47,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - README examples for MerchantSession (allowed installment amounts) and CorporateHolder (removed tax_id)
 - InvoicePullSubscription docstrings: the accepted Log types
 - InvoicePullRequest docstring: attempt_type is left out of the request when omitted and the API applies 'default'
+### Changed
+- starkcore to v0.6.0, which verifies signatures against every Stark public key the API lists (up to 10), not only the newest
 
 ## [2.15.0] - 2025-10-07
 ### Changed
