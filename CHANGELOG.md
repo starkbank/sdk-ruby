@@ -14,6 +14,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [Unreleased]
 ### Added
+- BoletoCustomer resource with query, page and get methods
+- BoletoLink resource with create method
 - PublicKey resource with query and page methods
 - VerifiedAccount resource with create, get, cancel, query and page methods, plus VerifiedAccount::Log
 - VerifiedTransfer resource with create method, reusing Transfer::Rule

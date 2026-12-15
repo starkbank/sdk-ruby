@@ -39,6 +39,8 @@ is as easy as sending a text message to your client!
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, DynamicBrcodes, manual Pix, etc)
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
+    - [BoletoCustomers](#query-boleto-customers): Payers of your boletos
+    - [BoletoLinks](#create-a-boleto-link): Payer page that shows every boleto of a customer
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
     - [BoletoPayments](#pay-a-boleto): Pay Boletos
     - [UtilityPayments](#create-utility-payments): Pay Utility bills (water, light, etc.)
@@ -1377,6 +1379,70 @@ require('starkbank')
 log = StarkBank::BoletoHolmes::Log.get('5155165527080960')
 
 puts log
+```
+
+## Query boleto customers
+
+The payer of your boletos is a BoletoCustomer. A BoletoCustomer is created with the first boleto issued to a tax ID and updated with the name and address of the next boletos issued to it.
+
+```ruby
+require('starkbank')
+
+customers = StarkBank::BoletoCustomer.query(tax_id: '012.345.678-90', limit: 10).to_a
+
+customers.each do |customer|
+  puts customer
+end
+```
+
+To page the customers by hand, use `page` (up to 100 per page) and follow the cursor:
+
+```ruby
+require('starkbank')
+
+customers, cursor = StarkBank::BoletoCustomer.page(limit: 2)
+
+customers.each do |customer|
+  puts customer
+end
+```
+
+**Note**: The `status` filter is not available, because the API fails when it is combined with other filters.
+
+## Get a boleto customer
+
+To get a single customer by its id, run:
+
+```ruby
+require('starkbank')
+
+customer = StarkBank::BoletoCustomer.get('5155165527080960')
+
+puts customer
+```
+
+## Create a boleto link
+
+The boleto link is the payer page that shows every boleto of one customer. Send it to your payer instead of the boleto PDF link.
+The link never expires and cannot be revoked, so send it only to the payer.
+
+```ruby
+require('starkbank')
+
+link = StarkBank::BoletoLink.create('5155165527080960')
+
+puts link.url
+```
+
+Creating a link again for the same customer returns the same id and url. To have Stark Bank send the link by email, pass the payer addresses.
+Each call with emails sends the link to each address again, and any invalid address fails the whole call.
+
+```ruby
+require('starkbank')
+
+link = StarkBank::BoletoLink.create('5155165527080960', emails: ['payer@example.com'])
+
+puts link
 ```
 
 ## Pay a BR Code
