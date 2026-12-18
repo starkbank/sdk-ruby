@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    starkbank (2.16.0)
+    starkbank (2.17.0)
       starkcore (~> 0.7)
 
 GEM
