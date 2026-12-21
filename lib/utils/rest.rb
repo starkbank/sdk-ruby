@@ -112,6 +112,21 @@ module StarkBank
         )
       end
 
+      def self.patch_multi(resource_name:, resource_maker:, user:, entities:, **query)
+        return StarkCore::Utils::Rest.patch_multi(
+          resource_name: resource_name,
+          resource_maker: resource_maker,
+          sdk_version: StarkBank::SDK_VERSION,
+          host: StarkBank::HOST,
+          api_version: StarkBank::API_VERSION,
+          user: user ? user : StarkBank.user,
+          language: StarkBank.language,
+          timeout: StarkBank.timeout,
+          entities: entities,
+          **query
+        )
+      end
+
       def self.post_single(resource_name:, resource_maker:, user:, entity:)
         return StarkCore::Utils::Rest.post_single(
           resource_name: resource_name,
