@@ -399,6 +399,14 @@ class ExampleGenerator
     )
   end
 
+  def self.fixed_investment_example(amount: 100_000)
+    StarkBank::FixedInvestment.new(
+      amount: amount,
+      type: 'deposit',
+      tags: ['ruby-sdk', 'test']
+    )
+  end
+
   def self.organization_example
     StarkBank::Organization.new(
       environment: 'sandbox',
