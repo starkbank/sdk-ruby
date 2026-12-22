@@ -2,7 +2,7 @@ PATH
   remote: .
   specs:
     starkbank (2.17.0)
-      starkcore (~> 0.7)
+      starkcore (~> 0.8)
 
 GEM
   remote: https://rubygems.org/
@@ -29,7 +29,7 @@ GEM
       parser (>= 3.2.1.0)
     ruby-progressbar (1.13.0)
     starkbank-ecdsa (3.0.0)
-    starkcore (0.7.0)
+    starkcore (0.8.0)
       starkbank-ecdsa (~> 3.0.0)
     unicode-display_width (1.8.0)
 

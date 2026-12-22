@@ -103,6 +103,7 @@ module StarkBank
 
   Project = StarkCore::Project
   Organization = StarkCore::Organization
+  ApiClient = StarkCore::ApiClient
   Key = StarkCore::Key
 
 end

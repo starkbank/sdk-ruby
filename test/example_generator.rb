@@ -428,4 +428,12 @@ class ExampleGenerator
       private_key: ENV['SANDBOX_ORGANIZATION_PRIVATE_KEY'] # '-----BEGIN EC PRIVATE KEY-----\nMHQCAQEEIBEcEJZLk/DyuXVsEjz0w4vrE7plPXhQxODvcG1Jc0WToAcGBSuBBAAK\noUQDQgAE6t4OGx1XYktOzH/7HV6FBukxq0Xs2As6oeN6re1Ttso2fwrh5BJXDq75\nmSYHeclthCRgU8zl6H1lFQ4BKZ5RCQ==\n-----END EC PRIVATE KEY-----'
     )
   end
+
+  def self.api_client_example
+    StarkBank::ApiClient.new(
+      environment: 'sandbox',
+      id: ENV['SANDBOX_API_CLIENT_ID'], # '5656565656565656',
+      private_key: ENV['SANDBOX_API_CLIENT_PRIVATE_KEY']
+    )
+  end
 end
